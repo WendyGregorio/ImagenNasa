@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NASA APOD - {{ data.title }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <canvas id="stars"></canvas>
+
+    <main class="container">
+        <!-- Overlay for Title and Date -->
+        <header class="header-overlay">
+            <h1 class="title">{{ data.title }}</h1>
+            <p class="date">{{ data.date }}</p>
+        </header>
+
+        <!-- Media Container (Image or Video) -->
+        <section class="media-container">
+            {% if data.media_type == 'image' %}
+                <img src="{{ data.url }}" alt="{{ data.title }}" class="main-media img-media">
+            {% elif data.media_type == 'video' %}
+                <div class="video-wrapper">
+                    <iframe src="{{ data.url }}" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen class="main-media iframe-media"></iframe>
+                </div>
+            {% endif %}
+        </section>
+
+        <!-- Navigation Controls -->
+        <nav class="controls">
+            <form action="/" method="get" class="nav-form">
+                <!-- El backend debe calcular la fecha previa y siguiente, o podemos hacerlo via JS/Server -->
+                <!-- Por simplicidad, usaremos el input de fecha y botones de navegación rápida -->
+                <div class="date-picker-group">
+                    <input type="date" name="date" value="{{ selected_date }}" min="{{ min_date }}" max="{{ today }}" onchange="this.form.submit()">
+                </div>
+                <div class="buttons-group">
+                    <a href="/?date={{ prev_date }}" class="btn" title="Anterior">◀ Anterior</a>
+                    <a href="/" class="btn" title="Hoy">Hoy</a>
+                    <a href="/?date={{ next_date }}" class="btn" title="Siguiente">Siguiente ▶</a>
+                </div>
+            </form>
+        </nav>
+
+        <!-- Explanation Section -->
+        <article class="explanation-card">
+            <h2>Acerca de esta imagen</h2>
+            <p>{{ data.explanation }}</p>
+            {% if data.media_type == 'image' and data.hdurl %}
+                <a href="{{ data.hdurl }}" target="_blank" class="hd-link">Ver en Alta Resolución (Imagen)</a>
+            {% elif data.media_type == 'video' %}
+                <a href="{{ data.url }}" target="_blank" class="hd-link">Ver Video en Fuente Original</a>
+            {% endif %}
+        </article>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Error - NASA APOD</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <canvas id="stars"></canvas>
+    
+    <main class="container">
+        <article class="explanation-card error-card">
+            <h1 class="title" style="font-size: 2rem;">🚀 ¡Vaya! Tenemos un pequeño problema</h1>
+            <p>{{ error_message }}</p>
+            
+            {% if "rate limit" in error_message.lower() %}
+                <div class="tip-box">
+                    <strong>💡 Consejo:</strong> Estás usando la llave de demostración ("DEMO_KEY") que tiene límites muy bajos. Para evitar este problema, puedes obtener tu propia llave gratuita en:
+                    <br><br>
+                    <a href="https://api.nasa.gov" target="_blank" class="hd-link">Obtener llave gratuita de la NASA</a>
+                </div>
+                <p>Una vez que la tengas, agrégala como variable de entorno <code>NASA_KEY</code>.</p>
+            {% endif %}
+
+            <div class="controls">
+                <a href="/" class="btn">Reintentar con fecha de hoy</a>
+            </div>
+        </article>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+    <style>
+        .error-card {
+            border: 1px solid rgba(255, 100, 100, 0.3);
+            text-align: center;
+        }
+        .tip-box {
+            background: rgba(58, 134, 255, 0.1);
+            border-left: 4px solid var(--accent-blue);
+            padding: 1rem;
+            margin: 1.5rem 0;
+            text-align: left;
+            border-radius: 8px;
+        }
+    </style>
+</body>
+</html>
