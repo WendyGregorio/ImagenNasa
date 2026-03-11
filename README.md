@@ -110,6 +110,18 @@ http://localhost:5000
 
 ---
 
+## Despliegue en Vercel
+
+Esta aplicación está configurada para ser desplegada en **Vercel** de forma sencilla:
+
+1. Asegúrate de que el repositorio tenga los archivos `vercel.json` y `requirements.txt`.
+2. Conecta tu repositorio de GitHub a Vercel.
+3. En la configuración del proyecto en Vercel, agrega la variable de entorno:
+   * **NASA_KEY**: `tu_api_key_de_nasa`
+4. ¡Vercel detectará automáticamente la configuración y desplegará la app!
+
+---
+
 ## Autor
 
 Proyecto académico desarrollado como práctica de **consumo de APIs REST utilizando Flask**.
